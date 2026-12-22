@@ -23,3 +23,8 @@ Auth: username + password per user, scrypt-hashed, HttpOnly session cookie
 with username + temporary password; each user changes password in My
 profile. No login = no chat, no dashboard (401). Member login = chat only
 (admin API returns 403).
+
+## Deploy on Render
+Blueprint included (render.yaml). Free tier note: SQLite file lives on the
+instance disk and resets on redeploy/restart, so demo data is temporary.
+For permanent data, move to Postgres.
