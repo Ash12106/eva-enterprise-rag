@@ -213,3 +213,48 @@ kbd{background:var(--mint);border:1px solid var(--line);border-bottom-width:2px;
   main{padding-top:16px}
   .pill{padding:9px 14px}
 }
+
+/* Market app-shell pass: reason per element.
+   Topbar = identity + account only (56px). Status = one scrollable chip row.
+   Tabs = segmented control. Chat = full-height, composer pinned bottom.
+   Admin KPI = 2-col mobile / 6-col desktop. Nothing decorative above fold. */
+header{padding:10px 22px;min-height:56px}
+.tag{display:none}
+.logo{font-size:23px}
+.head-controls{gap:12px}
+.head-controls>div div{padding:0!important;font-size:14px}
+.head-controls label{display:none}
+.avatar{width:36px;height:36px;font-size:13px}
+.head-controls button{padding:8px 16px!important;font-size:14px}
+main{padding-top:18px}
+.status{flex-wrap:nowrap;overflow-x:auto;border:0;background:transparent;gap:8px;
+  margin-bottom:14px;scrollbar-width:none}
+.status::-webkit-scrollbar{display:none}
+.pill{border:1px solid var(--line);background:var(--mint);white-space:nowrap;
+  padding:7px 13px;font-size:12.5px}
+.tabs{border:1px solid var(--line);background:var(--mint);padding:3px;gap:3px;
+  margin-bottom:14px}
+.tabs button{border:0;background:transparent;padding:9px 20px;font-size:14px}
+.tabs button.active{background:var(--teal);color:#fff}
+.panel{border-top:1px solid var(--line);padding:24px}
+.chatlog{min-height:320px}
+.kpis{grid-template-columns:repeat(6,1fr)}
+@media(max-width:840px){
+  header{padding:10px 14px}
+  .head-controls{width:auto;margin-left:auto}
+  .head-controls>div:first-child{display:none}
+  .head-controls>div div{max-width:130px;overflow:hidden;text-overflow:ellipsis;
+    white-space:nowrap}
+  main{padding:14px 12px 44px}
+  .tabs{display:flex}
+  .tabs button{flex:1;padding:9px 4px;font-size:13.5px}
+  .panel{padding:18px 15px}
+  h1{font-size:22px}
+  .kpis{grid-template-columns:1fr 1fr}
+  .kpi{border-bottom:1px solid var(--admin-line)}
+  .grid{grid-template-columns:1fr}
+  .hero{margin:0}
+  .askrow{bottom:8px}
+  .msg{max-width:94%}
+  .footer{padding:20px 16px}
+}
