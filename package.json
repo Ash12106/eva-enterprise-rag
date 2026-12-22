@@ -1,0 +1,1 @@
+{"name":"eva-next","version":"1.0.0","private":true,"scripts":{"dev":"next dev -H 0.0.0.0 -p 8001","build":"next build","start":"next start -H 0.0.0.0 -p 8001"},"dependencies":{"next":"^16.5.3","react":"^19.3.1","react-dom":"^19.3.1"}}
