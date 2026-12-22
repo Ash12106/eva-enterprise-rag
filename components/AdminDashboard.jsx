@@ -184,7 +184,7 @@ export default function AdminDashboard({ tenant, me, policyVersion, onUsersChang
             await post("/api/admin/records", record);
             setRecord({ user_id: "", kind: "fee", label: "", value: "" }); load();
           }}>Save personal record</button>
-          <List items={state.records || []} empty="No personal records yet."
+          <LogList items={state.records || []} empty="No personal records yet."
             render={(r) => <>{r.user_name} · {r.kind} · {r.label}: {r.value}<br />
               <span className="meta">updated {r.updated_at}</span></>} />
         </Box>
@@ -208,7 +208,7 @@ export default function AdminDashboard({ tenant, me, policyVersion, onUsersChang
           }}>Create service token</button>
           {newToken && <p className="meta" style={{ wordBreak: "break-all" }}>
             Copy now, shown once: <b>{newToken}</b></p>}
-          <List items={state.tokens || []} empty="No service tokens yet."
+          <LogList items={state.tokens || []} empty="No service tokens yet."
             render={(t) => <>{t.name} ({t.scope}){t.revoked_at ? " · revoked" : ""}
               {!t.revoked_at && <button className="doc-del" onClick={async () => {
                 await post("/api/admin/tokens", { action: "revoke", id: t.id }); load();
