@@ -198,3 +198,18 @@ kbd{background:var(--mint);border:1px solid var(--line);border-bottom-width:2px;
   *,*::before,*::after{animation-duration:.01ms!important;
     transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
+
+/* Mobile header compact: org + user on one row, logout small */
+@media(max-width:840px){
+  header{padding:12px 16px;gap:8px}
+  .tag{display:none}
+  .logo{font-size:24px}
+  .head-controls{display:flex;align-items:center;gap:10px;width:100%}
+  .head-controls>div{min-width:0}
+  .head-controls>div div{padding:2px 0!important;font-size:14px}
+  .head-controls label{display:none}
+  .avatar{width:36px;height:36px;font-size:13px}
+  .head-controls button{padding:8px 14px!important;font-size:14px;margin-left:auto}
+  main{padding-top:16px}
+  .pill{padding:9px 14px}
+}
