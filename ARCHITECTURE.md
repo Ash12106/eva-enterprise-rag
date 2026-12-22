@@ -61,3 +61,13 @@ scope, before any document is touched.
   USN is refused. Service tokens cannot read personal records.
 - Stored question log and chat history keep a redacted marker, never the
   value. Viewing your own record is audit-logged without the value.
+
+## Production AI patterns (added 23 Dec 2026)
+1. Agent orchestration: supervisor routes every question through guardrail
+   agent, retrieval agent, action agent. Write actions queue for human
+   approval, nothing executes without admin decision. Trace returned per answer.
+2. LLM gateway: /api/v1/chat is the single proxy point. Per-token budget,
+   per-minute rate limit, usage counter, instant revoke, retrieval-only
+   failover when no model key is configured.
+3. Hybrid RAG: TF-IDF + title boost + exact-phrase boost, answers cite the
+   source document, abstains when coverage is low.

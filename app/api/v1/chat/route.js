@@ -11,6 +11,20 @@ export async function POST(req) {
   const data = await req.json().catch(() => ({}));
   const question = (data.question || "").trim();
   if (!question) return json({ error: "empty question" }, 400);
+  const budget = ctx.token.budget ?? 1000, used = ctx.token.used ?? 0;
+  if (used >= budget)
+    return json({ error: "Token budget exhausted. Admin raises budget in dashboard.",
+      gateway: { budget, used } }, 429);
+  const recent = ctx.db.prepare(
+    `SELECT COUNT(*) c FROM questions WHERE tenant_id=? AND asked_by=?
+     AND created_at >= datetime('now','-1 minute')`)
+    .get(ctx.tenant.id, `service:${ctx.token.name}`).c;
+  if (recent >= (ctx.token.rate_per_min ?? 30))
+    return json({ error: "Rate limit hit. Retry in a minute.",
+      gateway: { rate_per_min: ctx.token.rate_per_min ?? 30 } }, 429);
+  ctx.db.prepare("UPDATE api_tokens SET used=used+1 WHERE id=?").run(ctx.token.id);
   const serviceUser = { name: `service:${ctx.token.name}`, role: "member" };
-  return json(ask(ctx.db, ctx.tenant, serviceUser, question));
+  const result = ask(ctx.db, ctx.tenant, serviceUser, question);
+  return json({ ...result, gateway: { budget, used: used + 1,
+    remaining: budget - used - 1, route: "eva-gateway", failover: "retrieval-only fallback" } });
 }
