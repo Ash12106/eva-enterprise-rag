@@ -51,6 +51,48 @@ const g = await anon("/api/v1/chat",
 check("gateway answered + budget", g.type === "answered" && g.gateway?.remaining === 999);
 await anon("/api/v1/chat", { question: "hi" }, 401,
   { Authorization: "Bearer eva_bad" });
+// Quizvio pattern: saved widget layout, Eva draft approval, live flags.
+await student("/api/admin/layout", { order: ["live"] }, 403);
+await admin("/api/admin/layout",
+  { order: ["ai-drafts", "live", "outcomes"], hidden: ["audit"],
+    spans: { live: 2, "ai-drafts": 2 } });
+const draft = await admin("/api/admin/drafts",
+  { action: "create", kind: "faq", topic: "fee payment last date" });
+check("eva draft created pending", !!draft.id && !!draft.citation);
+const noSource = await admin("/api/admin/drafts",
+  { action: "create", kind: "faq", topic: "quantum chromodynamics lattice" }, 422);
+check("draft without source refused", !!noSource.error);
+await admin("/api/admin/drafts",
+  { action: "edit", id: draft.id, body: draft.body + " Edited by admin." });
+const approved = await admin("/api/admin/drafts",
+  { action: "approve", id: draft.id });
+check("approved faq published", approved.status === "approved" && approved.published === true);
+const exam = await admin("/api/admin/drafts",
+  { action: "create", kind: "exam_question", topic: "fee payment" });
+const examApproved = await admin("/api/admin/drafts",
+  { action: "approve", id: exam.id });
+check("approved exam stays in bank", examApproved.status === "approved" && examApproved.published === false);
+const st = await admin("/api/admin/state");
+check("layout saved per admin", st.layout?.order?.[0] === "ai-drafts" &&
+  st.layout?.hidden?.includes("audit"));
+check("drafts listed with status",
+  st.drafts?.some((d) => d.id === draft.id && d.status === "approved"));
+const stuLive = (st.live || []).find((p) => p.asked_by === "Stu Dent");
+check("live flag from refusals", !!stuLive && stuLive.refused_since_review >= 2 &&
+  stuLive.flags.length > 0);
+await admin("/api/admin/live",
+  { action: "warn", asked_by: "Stu Dent", message: "Keep questions in scope." });
+const hist = await student("/api/chat/history");
+check("warning delivered to student chat",
+  (hist.warnings || []).some((w) => w.message.includes("in scope")));
+await student("/api/warnings/ack", {});
+const hist2 = await student("/api/chat/history");
+check("warning acknowledged", (hist2.warnings || []).length === 0);
+await admin("/api/admin/live", { action: "reviewed", asked_by: "Stu Dent" });
+const st2 = await admin("/api/admin/state");
+check("reviewed clears live flags",
+  (st2.live || []).find((p) => p.asked_by === "Stu Dent")
+    ?.refused_since_review === 0);
 await admin("/api/admin/state");
 await student("/api/auth/logout", {});
 console.log(fails ? `SMOKE FAILED ${fails}` : "SMOKE ALL PASS");

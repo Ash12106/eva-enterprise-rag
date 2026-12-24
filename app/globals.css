@@ -258,3 +258,49 @@ main{padding-top:18px}
   .msg{max-width:94%}
   .footer{padding:20px 16px}
 }
+
+/* Quizvio pattern in Eva admin: drag widgets, spring aside, snap to grid;
+   Eva drafts wait for approval; live flags point, admin decides. */
+.widget-board{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.widget{background:#0b3d47;border:1px solid var(--admin-line);padding:20px;
+  min-width:0}
+.widget.span2{grid-column:span 2}
+.widget.dragging{opacity:.65;outline:2px solid var(--green);z-index:2}
+.widget input,.widget textarea,.widget select{margin-bottom:10px}
+.widget-head{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.widget-head h3{margin:0;flex:1;min-width:0}
+.drag-handle{background:transparent;border:1px solid var(--admin-line);
+  color:var(--admin-muted);width:36px;min-height:36px;cursor:grab;
+  touch-action:none;font-size:16px;line-height:1}
+.drag-handle:active{cursor:grabbing;color:var(--green);border-color:var(--green)}
+.widget-tools{display:flex;gap:4px}
+.widget-tools button{background:transparent;border:1px solid var(--admin-line);
+  color:var(--admin-muted);min-height:36px;min-width:36px;padding:4px 8px}
+.widget-tools button:hover{color:var(--green);border-color:var(--green)}
+.palette{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 14px;
+  color:var(--admin-muted);font-size:13px;font-weight:700}
+.palette button{background:transparent;border:1px dashed var(--admin-line);
+  color:var(--admin-ink);padding:8px 13px;font-size:13px}
+.palette button:hover{border-color:var(--green);color:var(--green)}
+.draft-form{display:flex;flex-wrap:wrap;gap:10px;align-items:start}
+.draft-form select{flex:1 1 200px;width:auto}
+.draft-form input{flex:2 1 220px;width:auto}
+.draft-form input,.draft-form select{margin-bottom:0}
+.live-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:12px}
+.live-card{border:1px solid var(--admin-line);padding:16px;min-width:0}
+.live-card.flagged{border-left:4px solid #fb7185}
+.live-head{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.risk{font-size:11px;font-weight:850;text-transform:uppercase;letter-spacing:.08em;
+  color:var(--green);white-space:nowrap}
+.risk.on{color:#fda29b}
+.flag{color:#fda29b;font-size:13.5px;margin:6px 0}
+.warning-banner{border:1px solid #fda29b;background:var(--bad-bg);color:var(--bad);
+  padding:14px 16px;margin-bottom:16px;line-height:1.5}
+.warning-banner .meta{color:var(--bad)}
+.warning-banner button{margin-left:12px;background:var(--bad);color:#fff;border:0;
+  padding:8px 16px;font-weight:800}
+@media(max-width:840px){
+  .widget-board{grid-template-columns:1fr}
+  .widget.span2{grid-column:span 1}
+}

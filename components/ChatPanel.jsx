@@ -11,6 +11,7 @@ const BADGES = {
 
 export default function ChatPanel({ tenant, me, syncEvent }) {
   const [messages, setMessages] = useState([]);
+  const [warnings, setWarnings] = useState([]);
   const [question, setQuestion] = useState("");
   const logRef = useRef(null);
 
@@ -26,6 +27,7 @@ export default function ChatPanel({ tenant, me, syncEvent }) {
         ];
       });
       setMessages((m) => (past.length ? past : m));
+      setWarnings(h.warnings || []);
     }).catch(() => {});
     setMessages([{
       from: "eva",
@@ -76,6 +78,17 @@ export default function ChatPanel({ tenant, me, syncEvent }) {
       <p className="sub">Answers only about {tenant.topics || "the uploaded documents"},
         from {tenant.name}&apos;s own documents. Out-of-scope questions are refused
         by the admin&apos;s guardrails.</p>
+      {warnings.length > 0 && (
+        <div className="warning-banner" role="alert">
+          <strong>Admin warning.</strong>{" "}
+          {warnings.map((w) => w.message).join(" ")}
+          <span className="meta"> From {warnings[warnings.length - 1].created_by}.</span>
+          <button onClick={async () => {
+            await fetch("/api/warnings/ack", { method: "POST" });
+            setWarnings([]);
+          }}>I understand</button>
+        </div>
+      )}
       <div className="steps">
         <span className="step"><b>1</b> Ask a question</span>
         <span className="step"><b>2</b> Eva searches this organisation&apos;s documents only</span>

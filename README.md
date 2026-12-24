@@ -28,3 +28,18 @@ profile. No login = no chat, no dashboard (401). Member login = chat only
 Blueprint included (render.yaml). Free tier note: SQLite file lives on the
 instance disk and resets on redeploy/restart, so demo data is temporary.
 For permanent data, move to Postgres.
+
+## Admin board (Quizvio pattern, real data)
+- Drag widgets by the handle: others spring aside, cards snap to the grid.
+  Resize wide/normal, hide cards, add them back from the palette. Layout
+  (order, width, hidden) is saved per admin in SQLite, not localStorage.
+- Eva writes it, admin approves it: exam question, FAQ or announcement
+  drafts are assembled only from retrieved sentences in the tenant's own
+  documents (no language model in this build, no source = no draft).
+  Pending drafts are admin-only and editable. Approved FAQ/announcement
+  publishes as a citable document; approved exam questions stay in the
+  admin bank with the answer key.
+- Live monitoring: per-person flags from real question outcomes (repeated
+  guardrail refusals, unanswered clusters, pending approvals), refreshed
+  every 5 seconds. Admin sends a warning that appears in that person's
+  chat until acknowledged, or marks them reviewed to reset flags.
